@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | Bhim Computer Education Center Haliyal</title>
+  <meta name="description" content="Admin Dashboard for Bhim Computer Education Center Haliyal. Manage student inquiries, leads, courses, and announcements. Admin Mobile: 8880409657 / Helpline: 8867645875.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body style="background: radial-gradient(circle at top left, var(--primary-light), var(--bg-main)); min-height:100vh;">
+
+  <!-- Top Admin Header -->
+  <div class="top-header" style="background:#090d16; border-bottom:1px solid #1e293b;">
+    <div class="container top-header-wrapper">
+      <div class="top-info-group">
+        <span style="color:#60a5fa; font-weight:800; display:flex; align-items:center; gap:0.4rem;">
+          <span style="width:8px; height:8px; background:#10b981; border-radius:50%; display:inline-block; animation:pulse 2s infinite;"></span>
+          🔐 ADMIN DASHBOARD PORTAL
+        </span>
+        <span style="color:#94a3b8;">Admin Mobile: <strong style="color:#60a5fa;">8880409657</strong> | Helpline: <strong>8867645875</strong></span>
+      </div>
+      <div class="top-info-group">
+        <a href="index.html" class="btn btn-secondary" style="padding:0.3rem 0.85rem; font-size:0.8rem; background:rgba(255,255,255,0.08); color:#fff; border-color:rgba(255,255,255,0.2);">
+          🌐 Open Student Website
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Main Navbar -->
+  <header class="main-navbar" style="background:var(--bg-glass); backdrop-filter:blur(16px);">
+    <div class="container nav-wrapper">
+      <div class="logo-brand">
+        <div class="brand-icon" style="background: linear-gradient(135deg, #1e3a8a, #d97706); animation: floatAnim 4s ease-in-out infinite;">BC</div>
+        <div class="brand-text">
+          <h1>BHIM COMPUTER ADMIN</h1>
+          <p>CENTER MANAGEMENT DASHBOARD</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Toggle Theme">
+          <i data-lucide="moon"></i>
+        </button>
+        <a href="index.html" class="btn btn-primary" style="padding:0.55rem 1.15rem;">
+          Student Website
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Notice Announcement Ticker Preview -->
+  <div class="ticker-bar">
+    <div class="container" style="display:flex; align-items:center;">
+      <span class="ticker-label">LIVE STUDENT TICKER</span>
+      <div class="ticker-content" id="tickerText">
+        Loading announcement notices...
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Animated Dashboard Container -->
+  <main class="container" style="padding: 2.5rem 1.25rem;">
+
+    <!-- Animated Glassmorphism Stat Cards -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:1.25rem; margin-bottom:2.25rem;">
+      <div class="feature-card" style="background:var(--bg-surface); border-left:4px solid var(--primary); box-shadow:var(--shadow-md);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <span style="font-size:0.75rem; font-weight:800; color:var(--text-subtle); text-transform:uppercase; letter-spacing:0.05em;">Total Student Inquiries</span>
+            <h3 id="statTotalLeads" style="font-size:2.2rem; color:var(--primary); font-weight:800; margin-top:0.25rem;">0</h3>
+          </div>
+          <div style="background:var(--primary-light); color:var(--primary); width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">📋</div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">Submitted on Student Website</p>
+      </div>
+
+      <div class="feature-card" style="background:var(--bg-surface); border-left:4px solid #f59e0b; box-shadow:var(--shadow-md);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <span style="font-size:0.75rem; font-weight:800; color:var(--text-subtle); text-transform:uppercase; letter-spacing:0.05em;">New Pending Leads</span>
+            <h3 id="statNewLeads" style="font-size:2.2rem; color:#d97706; font-weight:800; margin-top:0.25rem;">0</h3>
+          </div>
+          <div style="background:#fef3c7; color:#b45309; width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">⏳</div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">Requires Counselor Call</p>
+      </div>
+
+      <div class="feature-card" style="background:var(--bg-surface); border-left:4px solid var(--success); box-shadow:var(--shadow-md);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <span style="font-size:0.75rem; font-weight:800; color:var(--text-subtle); text-transform:uppercase; letter-spacing:0.05em;">Active Courses</span>
+            <h3 id="statCourses" style="font-size:2.2rem; color:var(--success); font-weight:800; margin-top:0.25rem;">9</h3>
+          </div>
+          <div style="background:var(--success-bg); color:var(--success); width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">🎓</div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">Admission 2026 Batch</p>
+      </div>
+
+      <div class="feature-card" style="background:var(--bg-surface); border-left:4px solid #8b5cf6; box-shadow:var(--shadow-md);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <span style="font-size:0.75rem; font-weight:800; color:var(--text-subtle); text-transform:uppercase; letter-spacing:0.05em;">Admin Mobile</span>
+            <h3 style="font-size:1.35rem; color:var(--text-main); font-weight:800; margin-top:0.4rem;">8880409657</h3>
+          </div>
+          <div style="background:#f3e8ff; color:#7c3aed; width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">📞</div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">Helpline: 8867645875</p>
+      </div>
+    </div>
+
+    <!-- Section Navigation Tabs -->
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.75rem; background:var(--bg-surface); padding:0.85rem 1.25rem; border-radius:var(--radius-md); border:1px solid var(--border); box-shadow:var(--shadow-sm);">
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="tab-btn active" id="btnTabLeads" onclick="switchAdminTab('leads')">📋 Student Inquiries & Leads</button>
+        <button class="tab-btn" id="btnTabCourses" onclick="switchAdminTab('courses')">📚 Active Courses</button>
+        <button class="tab-btn" id="btnTabAnnounce" onclick="switchAdminTab('announcements')">📢 Live Ticker Notices</button>
+      </div>
+
+      <div style="display:flex; gap:0.5rem;">
+        <button class="btn btn-secondary" onclick="exportLeadsCSV()" style="padding:0.45rem 0.85rem; font-size:0.82rem;">
+          📥 Export CSV
+        </button>
+        <button class="btn btn-secondary" onclick="clearAllLeads()" style="padding:0.45rem 0.85rem; font-size:0.82rem; color:#ef4444; border-color:#fca5a5;">
+          🗑️ Clear Leads
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Leads Section -->
+    <section id="viewLeads">
+      <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; box-shadow:var(--shadow-lg); animation:cardEntrance 0.4s ease;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h3 style="font-size:1.4rem;">Student Form Submissions</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Incoming student inquiries submitted on the public website.</p>
+          </div>
+
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <label style="font-size:0.85rem; font-weight:700;">Filter Status:</label>
+            <select id="leadStatusFilter" onchange="renderAdminLeads()" class="form-control" style="padding:0.4rem 0.85rem; font-size:0.85rem; width:auto;">
+              <option value="all">All Inquiries</option>
+              <option value="New Inquiry">New Inquiry</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Enrolled">Enrolled</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="adminLeadsListContainer">
+          <!-- Lead Table renders via admin.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Courses Section -->
+    <section id="viewCourses" style="display:none;">
+      <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; box-shadow:var(--shadow-lg); animation:cardEntrance 0.4s ease;">
+        <h3 style="font-size:1.4rem; margin-bottom:1.25rem;">Active Admission 2026 Courses</h3>
+        <div id="adminCoursesListContainer" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:1.25rem;">
+          <!-- Course list renders via admin.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Announcements Section -->
+    <section id="viewAnnouncements" style="display:none;">
+      <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; box-shadow:var(--shadow-lg); animation:cardEntrance 0.4s ease;">
+        <h3 style="font-size:1.4rem; margin-bottom:0.4rem;">Update Live Announcement Notices</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.5rem;">Add notices that scroll live on the student website.</p>
+
+        <form id="addAnnouncementForm" style="display:flex; gap:0.75rem; margin-bottom:1.75rem;">
+          <input type="text" id="newNoticeInput" class="form-control" placeholder="Enter new announcement notice (e.g. New Batch starting on Monday)..." required>
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap; padding:0.65rem 1.25rem;">Add Notice</button>
+        </form>
+
+        <div id="adminNoticeList" style="display:flex; flex-direction:column; gap:0.75rem;">
+          <!-- Notices render via admin.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer" style="padding:2rem 0; margin-top:3rem;">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <p>© 2026 Bhim Computer Education Center - Admin Portal (Haliyal). Admin Mobile: 8880409657 / Helpline: 8867645875.</p>
+      <a href="index.html" class="btn btn-primary" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Switch to Student Website</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
